@@ -60,6 +60,19 @@
   .pasos b{display:block;font-size:20px;margin:6px 0}
 
   /* precios */
+  .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pack{background:#fff;border:1.5px solid #e4dfd0;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column}
+  .pack.top{border:2px solid var(--tinta);background:#fff8d6;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+  .pack .nombre{font:800 15px 'League Spartan';text-transform:uppercase;letter-spacing:.08em;color:var(--gris)}
+  .pack.top .nombre{color:var(--tinta)}
+  .pack .cifra{font:800 40px 'League Spartan';letter-spacing:-.02em;margin:14px 0 2px}
+  .pack .unidad{font-size:14px;font-weight:700;color:var(--gris)}
+  .pack ul{list-style:none;margin:18px 0 22px;font-size:16px;flex:1}
+  .pack li{padding:6px 0;border-top:1px solid #eee}
+  .pack .boton{justify-content:center;padding:11px 16px;font-size:15px}
+  .etiqueta{display:inline-block;background:var(--cera);border:1.5px solid var(--tinta);border-radius:999px;font:800 11px Nunito;letter-spacing:0;text-transform:none;padding:2px 8px;margin-left:6px;color:var(--tinta);vertical-align:2px}
+  @media(max-width:980px){.packs{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.packs{grid-template-columns:1fr}}
   table.precios{width:100%;border-collapse:collapse;font-size:18px;background:#fff}
   .precios th,.precios td{border:2px solid var(--tinta);padding:16px 14px;text-align:left;vertical-align:middle}
   .precios th{font-family:'League Spartan';font-weight:900;text-transform:uppercase;font-size:15px;background:#f3f0e6}
@@ -68,8 +81,8 @@
   .precios .etiqueta{display:inline-block;background:var(--cera);border:2px solid var(--tinta);border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px;margin-left:8px}
   .precios .boton{padding:10px 16px;font-size:15px}
   .cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-  .cuenta div{border:2px dashed var(--tinta);border-radius:14px;padding:18px;background:#fff}
-  .cuenta b{font:900 38px 'League Spartan';display:block}
+  .cuenta div{border:1.5px dashed #bbb;border-radius:18px;padding:18px;background:#fff;font-size:16px}
+  .cuenta b{font:800 28px 'League Spartan';display:block}
 
   details{border-bottom:2px solid var(--tinta);padding:18px 0}
   details summary{font-weight:800;font-size:20px;cursor:pointer;list-style:none}
@@ -78,15 +91,15 @@
   details p{margin-top:10px;max-width:48em}
 
   .oferta{background:#c8102e;color:#fff;border:2px solid var(--tinta);border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;margin:0 0 34px}
-  .oferta .h{font-size:clamp(26px,3.4vw,40px);text-transform:uppercase}
-  .oferta p{font-size:18px;margin-top:6px}
+  .oferta .h{font-size:clamp(24px,2.8vw,32px);text-transform:uppercase}
+  .oferta p{font-size:17px;margin-top:6px}
   .oferta .estrella{font-size:64px;line-height:1}
   .oferta .boton{background:#fff;color:var(--tinta)}
   .cinta{background:#c8102e;color:#fff;text-align:center;font-weight:800;padding:10px 16px;font-size:16px}
   .cinta a{color:#fff}
   .temporadas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
-  .temporadas div{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:18px}
-  .temporadas b{font:900 22px 'League Spartan';display:block;text-transform:uppercase}
+  .temporadas div{background:#fff;border:1.5px solid #e4dfd0;border-radius:22px;padding:22px;font-size:16px}
+  .temporadas b{font:800 19px 'League Spartan';display:block;text-transform:uppercase}
   .temporadas span{font-size:28px}
   @media(max-width:800px){.oferta{grid-template-columns:1fr}.temporadas{grid-template-columns:1fr 1fr}}
   .final{text-align:center;background:var(--cera);border-top:2px solid var(--tinta)}
@@ -173,24 +186,35 @@
       </div>
       <a class="boton pagar" data-pack="1500" href="#">Lo quiero</a>
     </div>
-    <table class="precios">
-      <thead><tr><th>Pack</th><th>Precio</th><th>Por mantel</th><th></th></tr></thead>
-      <tbody>
-        <tr><td><b>Prueba</b><br>500 mantelitos · 2 diseños</td><td class="grande">149 €</td><td>0,30 €</td>
-            <td><a class="boton claro pagar" data-pack="500" href="#">Pedir</a></td></tr>
-        <tr><td><b>Navidad</b> <span class="etiqueta">Oferta</span><br>1.500 mantelitos · 2 diseños + 500 de Navidad gratis</td><td class="grande">299 €</td><td>0,15 €</td>
-            <td><a class="boton claro pagar" data-pack="1500" href="#">Pedir</a></td></tr>
-        <tr class="destacado"><td><b>Familia</b> <span class="etiqueta">El más pedido</span><br>1.000 mantelitos · 3 diseños + 1 de temporada</td><td class="grande">229 €</td><td>0,23 €</td>
-            <td><a class="boton pagar" data-pack="1000" href="#">Pedir</a></td></tr>
-        <tr><td><b>Todo el año</b><br>2.000 mantelitos · 4 diseños + 1 de temporada</td><td class="grande">379 €</td><td>0,19 €</td>
-            <td><a class="boton claro pagar" data-pack="2000" href="#">Pedir</a></td></tr>
-        <tr><td><b>Repetir</b><br>1.000 más, con tus mismos diseños</td><td class="grande">149 €</td><td>0,15 €</td>
-            <td><a class="boton claro wa" href="#" data-texto="Hola, quiero volver a pedir 1.000 mantelitos. Restaurante: ">Pedir</a></td></tr>
-      </tbody>
-    </table>
+    <div class="packs">
+      <div class="pack">
+        <div class="nombre">Prueba</div>
+        <div class="cifra">149 €</div><div class="unidad">0,30 € por mantel</div>
+        <ul><li>500 mantelitos</li><li>2 diseños</li></ul>
+        <a class="boton claro pagar" data-pack="500" href="#">Pedir</a>
+      </div>
+      <div class="pack top">
+        <div class="nombre">Familia <span class="etiqueta">El más pedido</span></div>
+        <div class="cifra">229 €</div><div class="unidad">0,23 € por mantel</div>
+        <ul><li>1.000 mantelitos</li><li>3 diseños</li><li>+ 1 especial de temporada</li></ul>
+        <a class="boton pagar" data-pack="1000" href="#">Pedir</a>
+      </div>
+      <div class="pack">
+        <div class="nombre">Todo el año</div>
+        <div class="cifra">379 €</div><div class="unidad">0,19 € por mantel</div>
+        <ul><li>2.000 mantelitos</li><li>4 diseños</li><li>+ 1 especial de temporada</li></ul>
+        <a class="boton claro pagar" data-pack="2000" href="#">Pedir</a>
+      </div>
+      <div class="pack">
+        <div class="nombre">Repetir</div>
+        <div class="cifra">149 €</div><div class="unidad">0,15 € por mantel</div>
+        <ul><li>1.000 más</li><li>Con tus mismos diseños</li></ul>
+        <a class="boton claro wa" href="#" data-texto="Hola, quiero volver a pedir 1.000 mantelitos. Restaurante: ">Pedir</a>
+      </div>
+    </div>
     <div class="cuenta">
       <div><b>3 cts</b>es lo que te cuesta un mantel blanco liso.</div>
-      <div><b>~0,20 €</b>por niño, con tu marca y entretenido toda la comida.</div>
+      <div><b>0,19 €</b>por niño, con tu marca y entretenido toda la comida.</div>
       <div><b>&lt;1 %</b>de lo que deja una familia con niños en la mesa.</div>
     </div>
   </div>
@@ -206,7 +230,7 @@
       <div><span>☀️</span><b>Verano</b>Playa, helados y fiestas del pueblo</div>
       <div><span>🎃</span><b>Halloween</b>Calabazas y disfraces</div>
     </div>
-    <p class="sub" style="margin-top:18px">Especial suelto: 500 mantelitos de temporada con tu marca, 99 €.</p>
+    <p class="sub" style="margin-top:18px">Los especiales van con los mismos precios de los packs. Los packs Familia y Todo el año ya traen uno incluido.</p>
   </div>
 </section>
 
@@ -216,7 +240,7 @@
     <details><summary>¿Qué papel es? ¿Aguanta las ceras?</summary><p>Folio A3 (29,7 × 42 cm) de 80 g sin brillo, impreso en negro por una cara. Es el papel que mejor agarra las ceras y los lápices. Si usáis rotuladores, se puede hacer en 90 g.</p></details>
     <details><summary>¿Qué lleva cada mantelito?</summary><p>Tu nombre en letras grandes para pintar, un dibujo grande de tu plato estrella, un laberinto, una sopa de letras con tu carta, tres en raya, «inventa tu plato» y un hueco para su nombre. Si quieres, también tu carta infantil con precios, para que el niño marque lo que pide.</p></details>
     <details><summary>¿Cuánto tardáis?</summary><p>Los diseños, en 24-48 horas. El pedido llega en unos 7 días desde que das el OK.</p></details>
-    <details><summary>¿Diseños de temporada?</summary><p>Sí: Navidad, Pascua, verano y Halloween. Los packs Familia y Todo el año traen uno incluido. Un especial suelto (500 mantelitos de un diseño de temporada) son 99 €.</p></details>
+    <details><summary>¿Diseños de temporada?</summary><p>Sí: Navidad, Pascua, verano y Halloween. Van con los mismos precios de los packs, y Familia y Todo el año ya traen uno incluido.</p></details>
     <details><summary>¿Cómo pago? ¿Hay factura?</summary><p>Con tarjeta en un enlace seguro, por transferencia o por Bizum. Siempre con factura con IVA.</p></details>
   </div>
 </section>
